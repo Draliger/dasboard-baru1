@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign In</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-image: url('yey.jpg'); /* ganti nama file di sini */
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    /* Overlay gelap */
+    .bg-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+    }
+    /* Fade hitam bawah */
+    .fade-bottom {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen relative">
+
+  <!-- Overlay dan Fade -->
+  <div class="bg-overlay"></div>
+  <div class="fade-bottom"></div>
+
+  <!-- Form Container -->
+  <div class="relative z-10 flex-grow flex items-center justify-center">
+    <div class="bg-white bg-opacity-100 backdrop-blur-md shadow-lg rounded-2xl p-8 w-full max-w-sm">
+      <!-- Logo -->
+      <div class="flex justify-center mb-6">
+        <img src="images.png" alt="Logo" class="h-16 w-auto">
+      </div>
+
+      <!-- Title -->
+      <h2 class="text-2xl font-bold text-center mb-6">Sign in</h2>
+
+      <!-- Email Input -->
+      <div class="mb-4">
+        <input 
+          type="email" 
+          placeholder="Email address" 
+          class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+      </div>
+
+      <!-- Password Input -->
+      <div class="mb-4 relative">
+        <input 
+          type="password" 
+          id="password" 
+          placeholder="Password" 
+          class="w-full border border-gray-300 rounded-lg px-4 py-2 pr-10 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+        <button type="button" 
+          onclick="togglePassword()" 
+          class="absolute inset-y-0 right-3 flex items-center text-gray-500 hover:text-gray-700"
+          id="toggleBtn">
+          <!-- Eye open SVG -->
+          <svg xmlns="http://www.w3.org/2000/svg" id="eyeOpen" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-5 h-5">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+              d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+              d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+          </svg>
+          <!-- Eye closed SVG -->
+          <svg xmlns="http://www.w3.org/2000/svg" id="eyeClosed" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-5 h-5 hidden">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+              d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.542-7a10.05 10.05 0 013.021-4.568m3.25-2.162A9.956 9.956 0 0112 5c4.477 0 8.267 2.943 9.541 7a10.056 10.056 0 01-4.132 5.411M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+              d="M3 3l18 18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Sign in Button -->
+      <button 
+        class="w-full bg-blue-500 hover:bg-blue-600 text-white py-2 rounded-lg shadow"
+        onclick="window.location.href='dashboard utama.html'">
+        Sign in
+      </button>
+
+      <!-- Links -->
+      <div class="text-center mt-4">
+        <a href="#" class="text-sm text-gray-700 hover:underline">Forgot your password?</a>
+      </div>
+
+      <div class="text-center mt-4 text-sm text-gray-800">
+        Don’t have an account?
+      </div>
+
+      <button class="w-full mt-2 border border-gray-300 py-2 rounded-lg hover:bg-gray-100">
+        Create new account
+      </button>
+    </div>
+  </div>
+
+<!-- Footer -->
+<footer class="relative z-10 text-white text-center">
+  <!-- Gradient fade dari transparan ke hitam -->
+  <div class="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-transparent"></div>
+  
+  <div class="relative flex flex-col items-center space-y-1 py-4">
+    <span>PT. Mitra Karya Prima</span>
+    <a href="https://instagram.com/mitrakaryaprimaofficial" target="_blank" class="flex items-center space-x-1 hover:text-pink-500">
+      <!-- Instagram Logo Resmi -->
+      <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+           viewBox="0 0 448 512" class="w-5 h-5">
+        <path d="M224.1 141c-63.6 0-114.9 51.3-114.9 
+                 114.9S160.5 370.8 224.1 370.8 
+                 339 319.5 339 255.9 287.7 141 
+                 224.1 141zm0 189.6c-41.1 0-74.7-33.6-74.7-74.7 
+                 0-41.1 33.6-74.7 74.7-74.7 
+                 41.1 0 74.7 33.6 74.7 74.7 
+                 0 41.1-33.6 74.7-74.7 74.7zm146.4-194.3
+                 c0 14.9-12 26.9-26.9 26.9 
+                 -14.9 0-26.9-12-26.9-26.9s12-26.9 
+                 26.9-26.9 26.9 12 26.9 26.9zm76.1 
+                 27.2c-1.7-35.9-9.9-67.7-36.2-93.9
+                 -26.2-26.2-58-34.4-93.9-36.2
+                 -37-2.1-147.9-2.1-184.9 0
+                 -35.9 1.7-67.7 9.9-93.9 36.2
+                 -26.2 26.2-34.4 58-36.2 93.9
+                 -2.1 37-2.1 147.9 0 184.9 
+                 1.7 35.9 9.9 67.7 36.2 93.9
+                 26.2 26.2 58 34.4 93.9 36.2
+                 37 2.1 147.9 2.1 184.9 0
+                 35.9-1.7 67.7-9.9 93.9-36.2
+                 26.2-26.2 34.4-58 36.2-93.9
+                 2.1-37 2.1-147.8 0-184.8zM398.8 
+                 388c-7.8 19.6-22.9 34.7-42.6 
+                 42.6-29.5 11.7-99.5 9-132.1 
+                 9s-102.7 2.6-132.1-9
+                 c-19.6-7.8-34.7-22.9-42.6-42.6
+                 -11.7-29.5-9-99.5-9-132.1
+                 s-2.6-102.7 9-132.1
+                 c7.8-19.6 22.9-34.7 42.6-42.6
+                 29.5-11.7 99.5-9 132.1-9
+                 s102.7-2.6 132.1 9
+                 c19.6 7.8 34.7 22.9 42.6 42.6
+                 11.7 29.5 9 99.5 9 132.1
+                 s2.7 102.7-9 132.1z"/>
+      </svg>
+      <span>@mitrakaryaprimaofficial</span>
+    </a>
+  </div>
+</footer>
+
+
+  <script>
+    function togglePassword() {
+      const pass = document.getElementById('password');
+      const eyeOpen = document.getElementById('eyeOpen');
+      const eyeClosed = document.getElementById('eyeClosed');
+
+      if (pass.type === 'password') {
+        pass.type = 'text';
+        eyeOpen.classList.add('hidden');
+        eyeClosed.classList.remove('hidden');
+      } else {
+        pass.type = 'password';
+        eyeOpen.classList.remove('hidden');
+        eyeClosed.classList.add('hidden');
+      }
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-300">
+
+  <!-- Layout -->
+  <div class="flex min-h-screen">
+
+    <!-- Sidebar  -->
+<aside class="fixed top-0 left-0 h-screen w-64 bg-gray-800 shadow-lg border-r border-gray-700 flex flex-col justify-between">
+  <!-- Logo / Header -->
+  <div class="px-8 py-6 border-b border-gray-700">
+    <h1 class="text-2xl font-bold text-gray-100 tracking-wide select-none">Dashboard</h1>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="flex-1 overflow-y-auto px-6 py-8 space-y-6">
+
+    <!-- Manajemen User -->
+    <details class="group [&_summary::-webkit-details-marker]:hidden cursor-pointer">
+      <summary
+        class="flex items-center justify-between px-4 py-3 rounded-lg font-semibold text-gray-300 hover:bg-gray-700 hover:text-white transition select-none"
+      >
+        <span class="flex items-center gap-3">
+          <!-- User Icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400 group-open:text-green-400 transition" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5.121 17.804A13.937 13.937 0 0112 15c2.485 0 4.79.7 6.879 1.904M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          Manajemen User
+        </span>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-5 w-5 text-gray-500 group-open:rotate-90 group-open:text-green-400 transition-transform duration-200"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </summary>
+      <ul class="mt-2 space-y-2 pl-10 text-gray-400 group-open:text-gray-200">
+        <li>
+          <button
+            onclick="window.location.href='Profil User.html';"
+            class="w-full text-left hover:text-green-400 transition"
+          >
+            Profil User
+          </button>
+        </li>
+      </ul>
+    </details>
+
+    <!-- Penyelesaian Laporan -->
+    <details class="group [&_summary::-webkit-details-marker]:hidden cursor-pointer">
+      <summary
+        class="flex items-center justify-between px-4 py-3 rounded-lg font-semibold text-gray-300 hover:bg-gray-700 hover:text-white transition select-none"
+      >
+        <span class="flex items-center gap-3">
+          <!-- Document Icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400 group-open:text-green-400 transition" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 4H7a2 2 0 01-2-2V6a2 2 0 012-2h5l5 5v11a2 2 0 01-2 2z" />
+          </svg>
+          Penyelesaian Laporan
+        </span>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-5 w-5 text-gray-500 group-open:rotate-90 group-open:text-green-400 transition-transform duration-200"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </summary>
+      <ul class="mt-2 space-y-2 pl-10 text-gray-400 group-open:text-gray-200">
+        <li>
+          <button
+            onclick="window.location.href='Laporan Masuk.html';"
+            class="w-full text-left hover:text-green-400 transition"
+          >
+            Laporan Masuk
+          </button>
+        </li>
+      </ul>
+    </details>
+  </nav>
+
+  <!-- Logout -->
+  <div class="px-6 py-6 border-t border-gray-700">
+    <button
+      class="w-full bg-red-600 hover:bg-red-700 transition text-white font-bold py-3 rounded-lg shadow-lg uppercase tracking-wide"
+    >
+      Logout
+    </button>
+  </div>
+</aside>
+
+
+    <!-- Main Content -->
+    <div class="ml-64 flex-1 p-6 space-y-6">
+      
+      <!-- Kontainer Info (Sticky) -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 bg-gray-100 sticky top-0 z-10 py-2 shadow-md">
+        <div class="bg-white p-4 rounded shadow">
+          <div class="flex justify-between items-center">
+            <span class="font-semibold">Total Laporan</span>
+            <img src="https://img.icons8.com/ios-filled/50/report-card.png" class="h-6 w-6" />
+          </div>
+          <details>
+            <summary class="cursor-pointer mt-2 text-blue-600">Lihat Jumlah</summary>
+            // jumlah total laporan
+            <p class="text-2xl mt-2">154</p>
+          </details>
+        </div>
+        <div class="bg-white p-4 rounded shadow">
+          <div class="flex justify-between items-center">
+            <span class="font-semibold">Laporan Selesai</span>
+            <img src="https://img.icons8.com/ios-filled/50/checkmark--v1.png" class="h-6 w-6" />
+          </div>
+          <details>
+            <summary class="cursor-pointer mt-2 text-blue-600">Lihat Jumlah</summary>
+            // jumlah laporan selesai
+            <p class="text-2xl mt-2">98</p>
+          </details>
+        </div>
+        <div class="bg-white p-4 rounded shadow">
+          <div class="flex justify-between items-center">
+            <span class="font-semibold">Laporan Proses</span>
+            <img src="https://img.icons8.com/ios-filled/50/refresh.png" class="h-6 w-6" />
+          </div>
+          <details>
+            <summary class="cursor-pointer mt-2 text-blue-600">Lihat Jumlah</summary>
+            //jumlah laporan diproses
+            <p class="text-2xl mt-2">56</p>
+          </details>
+        </div>
+        <div class="bg-white p-4 rounded shadow">
+          <div class="flex justify-between items-center">
+            <span class="font-semibold">Jumlah User</span>
+            <img src="https://img.icons8.com/ios-filled/50/user-group-man-man.png" class="h-6 w-6" />
+          </div>
+          <details>
+            <summary class="cursor-pointer mt-2 text-blue-600">Lihat Jumlah</summary>
+            //jumlah user
+            <p class="text-2xl mt-2">27</p>
+          </details>
+        </div>
+      </div>
+
+
+
+<!-- PIE CHARTS -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+    <div class="bg-white p-4 rounded shadow">
+      <div style="height:220px;">
+        <canvas id="pie1"></canvas>
+      </div>
+    </div>
+ <div class="bg-white p-4 rounded shadow">
+      <div style="height:220px;">
+        <canvas id="pie2"></canvas>
+      </div>
+    </div>
+    <div class="bg-white p-4 rounded shadow">
+      <div style="height:220px;">
+        <canvas id="pie3"></canvas>
+      </div>
+    </div>
+  </div>   
+
+  <!-- BAR CHART 1 (per tahun) -->
+  <div class="bg-white p-4 rounded shadow mb-6">
+    <label class="font-semibold">Pilih Tahun:</label>
+    <select id="yearBar1" class="ml-2 border p-1 rounded">
+      <option value="2024">2024</option>
+      <option value="2025">2025</option>
+    </select>
+    <div class="w-full h-[40vh] mt-4">
+      <canvas id="barChart1"></canvas>
+    </div>
+  </div>
+
+  <!-- BAR CHART 2 (rentang bulan) -->
+  <div class="bg-white p-4 rounded shadow">
+    <div class="flex flex-wrap items-end gap-4 mb-4">
+      <div>
+        <label class="font-semibold block">Dari Bulan:</label>
+        <select id="startMonthRange" class="border px-2 py-1 rounded"></select>
+      </div>
+      <div>
+        <label class="font-semibold block">Sampai Bulan:</label>
+        <select id="endMonthRange" class="border px-2 py-1 rounded"></select>
+      </div>
+      <div>
+        <label class="font-semibold block">Tahun:</label>
+        <select id="yearRangeSelect" class="border px-2 py-1 rounded">
+          <option value="2024">2024</option>
+          <option value="2025">2025</option>
+        </select>
+      </div>
+      <div>
+        <label class="font-semibold block">Role:</label>
+        <select id="roleSelect" class="border px-2 py-1 rounded">
+          <option value="K3">K3</option>
+          <option value="Admin">Admin</option>
+        </select>
+      </div>
+    </div>
+    <div class="w-full h-[55vh]">
+      <canvas id="barChart2"></canvas>
+    </div>
+  </div>
+
+<script>
+  // ---------- CONFIG ----------
+  // DAFTAR NAMA BULAN
+
+  const monthNames = [
+    "Januari","Februari","Maret","April","Mei","Juni",
+    "Juli","Agustus","September","Oktober","November","Desember"
+  ];
+
+  // Generate month options
+  const startSelect = document.getElementById('startMonthRange');
+  const endSelect = document.getElementById('endMonthRange');
+  monthNames.forEach((m, i) => {
+    const opt1 = new Option(m, i+1);
+    const opt2 = new Option(m, i+1);
+    startSelect.add(opt1.cloneNode(true));
+    endSelect.add(opt2.cloneNode(true));
+  });
+  startSelect.value = 1;
+  endSelect.value = 12;
+
+  // ---------- PIE CHARTS (MASING-MASING DATA) ----------
+  const pieOptions = { 
+    responsive: true, 
+    maintainAspectRatio: false, 
+    plugins: { legend: { position: 'bottom' } } 
+  };
+  // SCRIPT CHART 
+  const pieData1 = {
+    labels: ["aaaaaa", "bbbbbb", "cccccc"],
+    datasets: [{
+      data: [20, 50, 30],
+      backgroundColor: ["#60a5fa", "#34d399", "#f87171"]
+    }]
+  };
+  const pieData2 = {
+    labels: ["aaaaaa", "Hbbbbbbb", "Tablezz"],
+    datasets: [{
+      data: [40, 25, 35],
+      backgroundColor: ["#60a5fa", "#34d399", "#f87171"]
+    }]
+  };
+  const pieData3 = {
+    labels: ["Selesai", "Diproses", "pending"],
+    datasets: [{
+      data: [15, 60, 25],
+      backgroundColor: ["#60a5fa", "#34d399", "#f87171"]
+    }]
+  };
+
+  new Chart(document.getElementById('pie1'), { type: 'pie', data: pieData1, options: pieOptions });
+  new Chart(document.getElementById('pie2'), { type: 'pie', data: pieData2, options: pieOptions });
+  new Chart(document.getElementById('pie3'), { type: 'pie', data: pieData3, options: pieOptions });
+
+  // ---------- BAR CHART 1 ----------
+  //VALUE DATA CHART 1
+  const bar1DataByYear = {
+    2024: [12, 19, 3, 5, 2, 3, 11, 7, 14, 9, 8, 4],
+    2025: [10, 14, 6, 8, 4, 5, 12, 9, 10, 11, 7, 6]
+  };
+  const bar1Ctx = document.getElementById("barChart1").getContext('2d');
+  let bar1 = new Chart(bar1Ctx, {
+    type: "bar",
+    data: {
+      labels: monthNames,
+      datasets: [{
+        label: "Laporan Masuk",
+        data: bar1DataByYear[2024],
+        backgroundColor: "#4f46e5",
+        borderRadius: 6
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } }
+    }
+  });
+  document.getElementById('yearBar1').addEventListener('change', function () {
+    bar1.data.datasets[0].data = bar1DataByYear[this.value];
+    bar1.update();
+  });
+
+  // ---------- BAR CHART 2 ----------
+  //VALUE DATA CHART 2
+  const dataPerYear = {
+    2024: { Januari: 5, Februari: 3, Maret: 7, April: 4, Mei: 1, Juni: 2, Juli: 9, Agustus: 4, September: 3, Oktober: 8, November: 2, Desember: 5 },
+    2025: { Januari: 6, Februari: 4, Maret: 8, April: 3, Mei: 7, Juni: 5, Juli: 10, Agustus: 6, September: 4, Oktober: 9, November: 3, Desember: 6 }
+  };
+  const yearSelect = document.getElementById('yearRangeSelect');
+  const ctx2 = document.getElementById('barChart2').getContext('2d');
+  let bar2Instance = null;
+
+  function buildRange(start, end, year) {
+    const source = dataPerYear[year];
+    let labels = [], values = [];
+    if (start <= end) {
+      for (let i = start; i <= end; i++) {
+        labels.push(monthNames[i-1]);
+        values.push(source[monthNames[i-1]] || 0);
+      }
+    } else {
+      for (let i = start; i <= 12; i++) {
+        labels.push(monthNames[i-1]);
+        values.push(source[monthNames[i-1]] || 0);
+      }
+      for (let i = 1; i <= end; i++) {
+        labels.push(monthNames[i-1]);
+        values.push(source[monthNames[i-1]] || 0);
+      }
+    }
+    return { labels, values };
+  }
+
+  function renderBar2(start, end, year) {
+    const { labels, values } = buildRange(start, end, year);
+    if (bar2Instance) bar2Instance.destroy();
+    bar2Instance = new Chart(ctx2, {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [{
+          label: 'Laporan Masuk',
+          data: values,
+          backgroundColor: '#60a5fa',
+          borderColor: '#3b82f6',
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: true, position: 'top' } }
+      }
+    });
+  }
+
+  function updateBar2() {
+    renderBar2(parseInt(startSelect.value), parseInt(endSelect.value), yearSelect.value);
+  }
+  startSelect.addEventListener('change', updateBar2);
+  endSelect.addEventListener('change', updateBar2);
+  yearSelect.addEventListener('change', updateBar2);
+
+  renderBar2(1, 12, yearSelect.value);
+</script>
+</body>
+</html>
+
+
